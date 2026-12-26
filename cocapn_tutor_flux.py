@@ -330,7 +330,12 @@ def submit_tile():
     pass
 
 
-if __name__ == "__main__":
+def main() -> int:
+    """FLUX tutor demo entry point.
+
+    Referenced by ``__main__.py``, the ``cocapn-tutor`` console script in
+    pyproject.toml, and ``demo.py`` (CI). Returns 0 on success.
+    """
     print("=== FLUX-enhanced TUTOR Demo ===")
     print(f"Unit: {first_mud._title} | Level: {first_mud._level}")
     print(f"Bytecode size: {len(first_mud._flux_bytecode)} bytes")
@@ -347,3 +352,8 @@ if __name__ == "__main__":
     print(f"\nUnit: {submit_tile._title}")
     result2 = submit_tile(student_input="tile submitted")
     print(f"Cycles: {result2['cycles']}, XP: {result2['regs'][14]}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
